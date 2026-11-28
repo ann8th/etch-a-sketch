@@ -1,0 +1,53 @@
+html {
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+#container {
+    border-radius: 14px;
+    box-shadow: 6px 6px 14px #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sketch-pad {
+    border: 12px solid #345;
+    height: 600px;
+    width: 600px;
+    background-color: #eee;
+    border-radius: 10px 0 0 10px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.sketch-pad div {
+    border: 1px solid #345;
+    flex: 1;
+}
+
+.controls-pad {
+    background-color: #345;
+    width: 150px;
+    height: 600px;
+    border-radius: 0 10px 10px 0;
+}
