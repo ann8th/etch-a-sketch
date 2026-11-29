@@ -20,6 +20,8 @@ body {
 }
 
 #container {
+    height: 600px;
+    width: 750px;
     border-radius: 14px;
     box-shadow: 6px 6px 14px #222;
     display: flex;
@@ -35,14 +37,17 @@ body {
     border-radius: 10px 0 0 10px;
 
     display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    justify-content: stretch;
+    flex-flow: row wrap;
 }
 
-.sketch-pad div {
+.row {
+    width: 100%;
+    display: flex;
+}
+
+.square {
+    flex-grow: 1;
     border: 1px solid #345;
-    flex: 1;
 }
 
 .controls-pad {
