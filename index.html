@@ -11,7 +11,17 @@
     <h1>ETCH-A-SKETCH</h1>
     <div id="container">
         <div class="sketch-pad"></div>
-        <div class="controls-pad"></div>
+        <div class="controls-pad">
+            <div class="grid-squares">
+                <label for="squares">Squares (4 to 100):</label>
+                <div class="square-quantity">
+                    <button type="button" class="qty-btn" data-action="decrease" aria-label="Decrease quantity">-</button>
+                    <input type="number" id="squares" name="squares" min="4" max="100" step="4" value="16" readonly>
+                    <button type="button" class="qty-btn" data-action="increase" aria-label="Increase quantity">+</button>
+                </div>
+            </div>
+            
+        </div>
     </div>
     
 </body>
