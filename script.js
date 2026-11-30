@@ -20,3 +20,10 @@ for(let i = 1; i <= numberOfSquaresPerSide; i++) {
     sketchPad.appendChild(row);
 }
 
+// set hover effect for grid squares to change color when mouse passes over
+sketchPad.addEventListener("mouseout", (e) => {
+    const item = e.target.closest(".square");
+    if (item) {
+        item.style.backgroundColor = "grey";
+    }
+})
