@@ -10,6 +10,7 @@ let numberOfSquaresPerSide = 16;
 
 // function to draw the squares inside the sketchPad
 function createGrid(numberOfSquares){
+    numberOfSquares > 100 ? numberOfSquares = 100 : numberOfSquares;
     for(let i = 1; i <= numberOfSquares; i++) {
     const row = document.createElement("div");
     row.classList.add("row");
