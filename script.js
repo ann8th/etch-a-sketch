@@ -5,8 +5,8 @@ body.style.backgroundColor = "slategrey";
 // select the container - sketchPad for adding the squares
 const sketchPad = document.querySelector(".sketch-pad");
 
-// set a variable for the squares
-const numberOfSquaresPerSide = 16;
+// set a variable for the number of squares
+let numberOfSquaresPerSide = 16;
 
 // function to draw the squares inside the sketchPad
 function createGrid(numberOfSquares){
@@ -31,3 +31,17 @@ sketchPad.addEventListener("mouseout", (e) => {
         item.style.backgroundColor = "grey";
     }
 })
+
+// function to empty the grid
+function emptyGrid() {
+    sketchPad.replaceChildren();
+}
+
+// select input element
+const squareQty = document.querySelector("#squares");
+// event listener for input change in value
+squareQty.addEventListener("input", (e) => {
+// assign input value to variable for number of squares
+    numberOfSquaresPerSide = squareQty.valueAsNumber;
+    emptyGrid();
+    createGrid(numberOfSquaresPerSide)})
