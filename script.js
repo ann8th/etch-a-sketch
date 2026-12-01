@@ -26,12 +26,14 @@ function createGrid(numberOfSquares){
 createGrid(numberOfSquaresPerSide);
 
 // set hover effect for grid squares to change color when mouse passes over
-sketchPad.addEventListener("mouseout", (e) => {
-    const item = e.target.closest(".square");
-    if (item) {
-        item.style.backgroundColor = "grey";
-    }
-})
+function drawOnGrid(color) {
+    sketchPad.addEventListener("mouseout", (e) => {
+        const item = e.target.closest(".square");
+        if (item) {
+            item.style.backgroundColor = color;
+        }
+    })
+}
 
 // function to empty the grid
 function emptyGrid() {
@@ -57,3 +59,24 @@ function getRandomHexColor() {
 
     return `#${r}${g}${b}`;
 }
+
+// select buttonsDiv
+const buttonsDiv = document.querySelector(".buttons");
+
+// change colors or erase when selecting appropiate buttons
+buttonsDiv.addEventListener("click", (e)=> {
+    const clicked = e.target.id;
+
+    switch(clicked) {
+        case 'gray':
+            drawOnGrid('gray');
+            break;
+        case 'erase':
+            drawOnGrid('#eee');
+            break;
+        case 'random':
+            drawOnGrid(getRandomHexColor());
+
+    }
+        
+})
