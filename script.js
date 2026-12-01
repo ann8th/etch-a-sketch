@@ -46,3 +46,14 @@ squareQty.addEventListener("input", (e) => {
     numberOfSquaresPerSide = squareQty.valueAsNumber;
     emptyGrid();
     createGrid(numberOfSquaresPerSide)})
+
+// function to get a random hex color
+function getRandomHexColor() {
+    const randomPair = () => Math.floor(Math.random() * 256).toString(16).padStart(2, '0');
+
+    const r = randomPair(); // Red (00–ff)
+    const g = randomPair(); // Green (00–ff)
+    const b = randomPair(); // Blue (00–ff)
+
+    return `#${r}${g}${b}`;
+}
